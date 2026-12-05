@@ -79,7 +79,7 @@ First release: big LCD time, seconds ring, HUD bar, 8 colour profiles with autom
 | Screen images | `01-blue.png` … `06-lifesupport-red.png` (all under 21 KB) |
 | Preview video | Leave blank |
 | Public contact email | A separate address for the app, not your personal one |
-| Source code URL | Leave blank |
+| Source code URL | https://github.com/hmmnice/mission-control |
 | Review notification | Yes |
 | App migration (auto-add new devices) | No. New watches can have screen sizes the face has no fonts for, so add them yourself after testing |
 | Monetization | No |
