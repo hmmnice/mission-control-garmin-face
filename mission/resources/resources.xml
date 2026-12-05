@@ -1,0 +1,54 @@
+<resources>
+    <strings>
+        <string id="AppName">Mission Control</string>
+        <string id="ThemeTitle">Colour</string>
+        <string id="ThemeRed">Red</string>
+        <string id="ThemeBlue">Blue / White</string>
+        <string id="ThemeAuto">Auto (blue by day, red at bedtime)</string>
+        <string id="ThemeAmber">Amber</string>
+        <string id="ThemeGreen">Green</string>
+        <string id="ThemeViolet">Violet</string>
+        <string id="ThemeCyan">Cyan</string>
+        <string id="ThemeMono">Mono</string>
+        <string id="BarTitle">HUD bar</string>
+        <string id="BarSteps">Steps to goal</string>
+        <string id="BarBattery">Watch battery</string>
+        <string id="BarBody">Body Battery</string>
+        <string id="BarDay">Time of day</string>
+    </strings>
+    <drawables>
+        <bitmap id="LauncherIcon" filename="images/launcher_icon.png"/>
+    </drawables>
+    <fonts>
+        <font id="Big" filename="fonts/big.fnt" antialias="true"/>
+        <font id="BigGlow" filename="fonts/bigglow.fnt" antialias="true"/>
+        <font id="Small" filename="fonts/small.fnt" antialias="true"/>
+        <font id="Px" filename="fonts/px13.fnt" antialias="false"/>
+    </fonts>
+    <properties>
+        <property id="Colour" type="number">2</property>
+        <property id="Bar" type="number">0</property>
+    </properties>
+    <settings>
+        <setting propertyKey="@Properties.Colour" title="@Strings.ThemeTitle">
+            <settingConfig type="list">
+                <listEntry value="0">@Strings.ThemeRed</listEntry>
+                <listEntry value="1">@Strings.ThemeBlue</listEntry>
+                <listEntry value="2">@Strings.ThemeAuto</listEntry>
+                <listEntry value="3">@Strings.ThemeAmber</listEntry>
+                <listEntry value="4">@Strings.ThemeGreen</listEntry>
+                <listEntry value="5">@Strings.ThemeViolet</listEntry>
+                <listEntry value="6">@Strings.ThemeCyan</listEntry>
+                <listEntry value="7">@Strings.ThemeMono</listEntry>
+            </settingConfig>
+        </setting>
+        <setting propertyKey="@Properties.Bar" title="@Strings.BarTitle">
+            <settingConfig type="list">
+                <listEntry value="0">@Strings.BarSteps</listEntry>
+                <listEntry value="1">@Strings.BarBattery</listEntry>
+                <listEntry value="2">@Strings.BarBody</listEntry>
+                <listEntry value="3">@Strings.BarDay</listEntry>
+            </settingConfig>
+        </setting>
+    </settings>
+</resources>

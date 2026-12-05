@@ -1,0 +1,20 @@
+# Publish only Mission Control: the watch-face source, its asset scripts and the simulator container.
+/*
+!/.gitignore
+!/README.md
+!/LICENSE
+!/mission/
+!/design/
+!/tools/
+
+/mission/bin/
+/mission/screenshots/
+
+/design/*
+!/design/export_mission.py
+!/design/render_lcd.py
+!/design/render_store_art.py
+
+# never commit signing keys
+*.der
+*.pem
