@@ -1,3 +1,4 @@
+import Toybox.Activity;
 import Toybox.ActivityMonitor;
 import Toybox.Application;
 import Toybox.Graphics;
@@ -5,7 +6,10 @@ import Toybox.Lang;
 import Toybox.Math;
 import Toybox.SensorHistory;
 import Toybox.System;
+import Toybox.Time;
+import Toybox.Time.Gregorian;
 import Toybox.UserProfile;
+import Toybox.Weather;
 import Toybox.WatchUi;
 
 // Big stacked retro-LCD time over a seconds ring, HUD bar, moon and mission stripes.
@@ -22,15 +26,19 @@ const PALETTES = [
     [0xF2F2F2, 0x8C8C8C, 0xBEBEBE]      // 7 mono
 ];
 const THEME_AUTO = 2;
+const THEME_DISCO = 8;
 
 class MissionView extends WatchUi.WatchFace {
 
-    private var _big, _glow;
+    private var _big, _glow, _tiny;
+    private var _sunHour as Number = -1;
+    private var _sunrise as Number = 7 * 3600, _sunset as Number = 19 * 3600;
     private var _tab as Number = 0;          // 0 = time, 1 = life support (touch and hold to switch)
     private var _vitals as Vitals = new Vitals();
     private var _c as Number = 208;          // screen centre
     private var _k as Float = 1.0;           // screen width / 416
     private var _sleeping as Boolean = false;
+    private var _sec as Number = 0;
     private var _ox as Number = 0;
     private var _oy as Number = 0;
     private var _starX as Array = [], _starY as Array = [], _starB as Array = [];
@@ -62,6 +70,7 @@ class MissionView extends WatchUi.WatchFace {
     function onLayout(dc as Graphics.Dc) as Void {
         _big = WatchUi.loadResource(Rez.Fonts.Big);
         _glow = WatchUi.loadResource(Rez.Fonts.BigGlow);
+        _tiny = WatchUi.loadResource(Rez.Fonts.Tiny);
         _vitals.load();
     }
 
@@ -98,6 +107,7 @@ class MissionView extends WatchUi.WatchFace {
             lowPower = System.getDisplayMode() == System.DISPLAY_MODE_LOW_POWER;
         }
         var sec = (!amoled && _sleeping) ? -1 : clock.sec;
+        _sec = sec;
         if (lowPower) {
             var step = clock.min % 4;                       // burn-in nudge each minute
             _ox = [0, 2, 0, -2][step];
@@ -110,8 +120,16 @@ class MissionView extends WatchUi.WatchFace {
             if (_tab == 1) {
                 _vitals.draw(dc, pal, clock, c, k, amoled);
             }
-            for (var s = 0; s < 60; s++) {                  // seconds ring: lit up to now, bright head
+            var ringMode = opt(12);                         // 0 seconds ring, 1 hour ticks only, 2 off
+            for (var s = 0; ringMode < 2 && s < 60; s++) {  // seconds ring: lit up to now, bright head
                 var rad = s * Math.PI / 30.0;
+                if (ringMode == 1) {
+                    if (s % 5 == 0) {
+                        dc.setColor(scale(pal[1], 0.6), 0x000000);
+                        dc.fillCircle(c + (c - 6) * Math.sin(rad), c - (c - 6) * Math.cos(rad), 2);
+                    }
+                    continue;
+                }
                 var x = c + (c - 6) * Math.sin(rad), y = c - (c - 6) * Math.cos(rad);
                 if (s == sec) {
                     dc.setColor(pal[0], 0x000000);
@@ -136,16 +154,10 @@ class MissionView extends WatchUi.WatchFace {
                 dc.fillRectangle(x0 + i * step, c - 2 * k, 9 * k, 4 * k);
             }
 
-            dc.setColor(pal[1], 0x000000);                  // crescent moon over the hours
-            dc.fillCircle(c, c - 177 * k, 9 * k);
-            dc.setColor(0x000000, 0x000000);
-            dc.fillCircle(c + 4 * k, c - 180 * k, 9 * k);
-
-            var stripes = [pal[1], scale(pal[1], 0.75), scale(pal[1], 0.55), scale(pal[1], 0.38), scale(pal[1], 0.24)];
-            for (var i = 0; i < 5; i++) {                   // mission patch stripes under the minutes
-                dc.setColor(stripes[i], 0x000000);
-                dc.fillRectangle(c - 19 * k + i * 8 * k, c + 174 * k, 5 * k, 14 * k);
-            }
+            drawTop(dc, pal, clock, c, k);
+            drawBottom(dc, pal, c, k);
+            gauge(dc, pal, opt(4), -1, c, k);
+            gauge(dc, pal, opt(5), 1, c, k);
         }
 
         var hour = clock.hour;
@@ -178,6 +190,201 @@ class MissionView extends WatchUi.WatchFace {
         dc.drawText(x, yy, _big, s, Graphics.TEXT_JUSTIFY_LEFT);
     }
 
+    // ------------------------------------------------------------------ slots and gauges
+
+    // above the hours: sun / moon (auto by daylight, with sunrise and sunset icons around them), moon, sun, battery stripes, off
+    private function drawTop(dc as Graphics.Dc, pal as Array, clock as System.ClockTime, c as Number, k as Float) as Void {
+        var mode = opt(2), y = c - 177 * k;
+        if (mode == 0) {
+            mode = skyPhase(clock);
+        }
+        var acc = pal[1], cy = Math.round(y).toNumber(), r = Math.round(4 * k).toNumber();
+        if (mode == 1) {                                    // crescent moon
+            dc.setColor(acc, 0x000000);
+            dc.fillCircle(c, y, 9 * k);
+            dc.setColor(0x000000, 0x000000);
+            dc.fillCircle(c + 4 * k, y - 3 * k, 9 * k);
+        } else if (mode == 2) {                             // sun: small disc, 8 sharp rays (long on the axes)
+            dc.setColor(acc, 0x000000);
+            dc.fillCircle(c, cy, r);
+            for (var i = 0; i < 8; i++) {
+                ray(dc, c, cy, i * Math.PI / 4, 6.5 * k, (i % 2 == 0 ? 11 : 10) * k);
+            }
+        } else if (mode == 7 || mode == 8) {                // sunrise / sunset: half sun on the horizon + arrow
+            var hy = Math.round(y + 3 * k).toNumber();
+            dc.setColor(acc, 0x000000);
+            dc.fillCircle(c, hy, r);
+            for (var i = 0; i < 5; i++) {
+                ray(dc, c, hy, Math.PI + i * Math.PI / 4, 6.5 * k, 11 * k);
+            }
+            dc.setColor(0x000000, 0x000000);                // cut everything below the horizon
+            dc.fillRectangle(c - 14 * k, hy + 1, 28 * k, 8 * k);
+            dc.setColor(acc, 0x000000);
+            dc.fillRectangle(c - 12 * k, hy, 24 * k + 1, k > 0.7 ? 2 : 1);
+            var t = hy + 4 * k, b = hy + 7 * k;             // chevron: up for sunrise, down for sunset
+            var tip = mode == 7 ? t : b, base = mode == 7 ? b : t;
+            dc.fillPolygon([[c, tip], [c + 3 * k, base], [c - 3 * k, base]]);
+        } else if (mode == 3) {
+            stripes(dc, pal, true, c, y - 7 * k, k);
+        }
+    }
+
+    // 5 stripes (top edge at y). Battery: each stripe is 20%; full ones are lit, empty ones are ghosts, and the
+    // stripe being used fades from lit towards ghost as its 20% drains. Otherwise the decorative mission fade.
+    private function stripes(dc as Graphics.Dc, pal as Array, battery as Boolean, c as Number, y, k as Float) as Void {
+        var b = System.getSystemStats().battery;
+        var fade = [1.0, 0.75, 0.55, 0.38, 0.24];
+        for (var i = 0; i < 5; i++) {
+            var f = (b - 20 * i) / 20.0;
+            f = f < 0 ? 0.0 : (f > 1 ? 1.0 : f);
+            dc.setColor(scale(pal[1], battery ? 0.25 + 0.75 * f : fade[i]), 0x000000);
+            dc.fillRectangle(c - 19 * k + i * 8 * k, y, 5 * k, 14 * k);
+        }
+    }
+
+    // one sharp triangular ray pointing out from (cx, cy); vertices snapped to whole pixels so the sun stays symmetric
+    private function ray(dc as Graphics.Dc, cx as Number, cy as Number, a as Float, r0 as Float, r1 as Float) as Void {
+        var w = 0.26;
+        dc.fillPolygon([
+            [cx + Math.round(r0 * Math.cos(a - w)).toNumber(), cy + Math.round(r0 * Math.sin(a - w)).toNumber()],
+            [cx + Math.round(r1 * Math.cos(a)).toNumber(), cy + Math.round(r1 * Math.sin(a)).toNumber()],
+            [cx + Math.round(r0 * Math.cos(a + w)).toNumber(), cy + Math.round(r0 * Math.sin(a + w)).toNumber()]]);
+    }
+
+    // under the minutes: battery stripes, mission stripes, date, heart rate, steps, off
+    private function drawBottom(dc as Graphics.Dc, pal as Array, c as Number, k as Float) as Void {
+        var mode = opt(3);
+        if (mode <= 1) {
+            stripes(dc, pal, mode == 0, c, c + 174 * k, k);
+        } else if (mode == 2) {
+            slot(dc, pal, Gregorian.info(Time.now(), Time.FORMAT_SHORT).day, 0, c + 181 * k);
+        } else if (mode == 3) {
+            slot(dc, pal, heartRate(), 1, c + 181 * k);
+        } else if (mode == 4) {
+            slot(dc, pal, ActivityMonitor.getInfo().steps, 0, c + 181 * k);
+        }
+    }
+
+    // slot number in Tektur centred on y, optionally after a heart icon (1)
+    private function slot(dc as Graphics.Dc, pal as Array, v, icon as Number, y) as Void {
+        var k = _k, s = v == null ? "--" : (v as Number).format("%02d");
+        var tw = dc.getTextWidthInPixels(s, _tiny), h = dc.getFontHeight(_tiny);
+        var iw = icon == 0 ? 0 : (14 * k).toNumber();
+        var x = _c - (tw + iw) / 2, top = (y - h / 2).toNumber();
+        dc.setColor(pal[1], 0x000000);
+        if (icon == 1) {                                    // heart
+            var hx = x + 5 * k, hy = y - 1 * k;
+            dc.fillCircle(hx - 2.4 * k, hy - 1.5 * k, 2.6 * k);
+            dc.fillCircle(hx + 2.4 * k, hy - 1.5 * k, 2.6 * k);
+            dc.fillPolygon([[hx - 5 * k, hy - 0.8 * k], [hx + 5 * k, hy - 0.8 * k], [hx, hy + 5 * k]]);
+        }
+        dc.setColor(pal[1], Graphics.COLOR_TRANSPARENT);
+        dc.drawText(x + iw, top, _tiny, s, Graphics.TEXT_JUSTIFY_LEFT);
+    }
+
+    private function heartRate() {
+        var info = Activity.getActivityInfo();
+        var hr = info != null ? info.currentHeartRate : null;
+        if (hr == null) {
+            var s = ActivityMonitor.getHeartRateHistory(1, true).next();
+            if (s != null && s.heartRate != ActivityMonitor.INVALID_HR_SAMPLE) {
+                hr = s.heartRate;
+            }
+        }
+        return hr;
+    }
+
+    // curved tick gauge on the left (side -1) or right (+1) edge, filling from the bottom; unlit ticks are ghosts
+    private function gauge(dc as Graphics.Dc, pal as Array, metric as Number, side as Number, c as Number, k as Float) as Void {
+        var f = gaugeFraction(metric);
+        if (f == null) {
+            return;
+        }
+        var n = 14, out = opt(12) == 2 ? 11 : 0;            // seconds ring off: gauges move out into its space
+        var r0 = (178 + out) * k, r1 = (190 + out) * k;
+        dc.setPenWidth((4 * k).toNumber() < 2 ? 2 : (4 * k).toNumber());
+        for (var i = 0; i < n; i++) {
+            var a = Math.toRadians(-35 + 70.0 * i / (n - 1)), ca = Math.cos(a), sa = Math.sin(a);
+            dc.setColor((n - 1 - i) < f * n ? pal[1] : scale(pal[1], 0.25), 0x000000);
+            dc.drawLine(c + side * r0 * ca, c + r0 * sa, c + side * r1 * ca, c + r1 * sa);
+        }
+        dc.setPenWidth(1);
+    }
+
+    // 0..1 for a gauge metric (order = GAUGE_NAMES); null = off
+    private function gaugeFraction(m as Number) {
+        var act = ActivityMonitor.getInfo();
+        var f = null;
+        if (m == 1) {
+            f = System.getSystemStats().battery / 100.0;
+        } else if (m == 2 && act.steps != null && act.stepGoal != null && act.stepGoal > 0) {
+            f = act.steps.toFloat() / act.stepGoal;
+        } else if (m == 3 || m == 4) {
+            var v = latest(m == 3 ? :getBodyBatteryHistory : :getStressHistory);
+            f = v == null ? 0.0 : v / 100.0;
+        } else if (m == 5) {
+            var hr = Activity.getActivityInfo().currentHeartRate;
+            f = hr == null ? 0.0 : (hr - 40) / 140.0;                // 40..180 bpm
+        } else if (m == 6 && act has :activeMinutesWeek && act.activeMinutesWeek != null && act.activeMinutesWeekGoal != null && act.activeMinutesWeekGoal > 0) {
+            f = act.activeMinutesWeek.total.toFloat() / act.activeMinutesWeekGoal;
+        } else if (m == 7 && act has :floorsClimbed && act.floorsClimbed != null && act.floorsClimbedGoal != null && act.floorsClimbedGoal > 0) {
+            f = act.floorsClimbed.toFloat() / act.floorsClimbedGoal;
+        } else if (m == 8) {
+            f = _sec < 0 ? 0.0 : (_sec + 1) / 60.0;                 // seconds, frozen while a MIP watch sleeps
+        } else if (m != 0) {
+            f = 0.0;
+        }
+        return f == null ? null : (f < 0 ? 0.0 : (f > 1 ? 1.0 : f));
+    }
+
+    private function latest(fn as Symbol) {
+        if (Toybox has :SensorHistory && SensorHistory has fn) {
+            var s = new Lang.Method(SensorHistory, fn).invoke({:period => 1}).next();
+            if (s != null && s.data != null) {
+                return s.data;
+            }
+        }
+        return null;
+    }
+
+    // 7 sunrise (+-30 min), 8 sunset (60 min before .. 30 after), 2 sun by day, 1 moon at night
+    private function skyPhase(clock as System.ClockTime) as Number {
+        var t = clock.hour * 3600 + clock.min * 60;
+        isDaylight(clock);
+        if (t >= _sunrise - 1800 && t < _sunrise + 1800) {
+            return 7;
+        }
+        if (t >= _sunset - 3600 && t < _sunset + 1800) {
+            return 8;
+        }
+        return t >= _sunrise && t < _sunset ? 2 : 1;
+    }
+
+    // sunrise..sunset from the last weather location, refreshed hourly; 07:00-19:00 if unknown
+    private function isDaylight(clock as System.ClockTime) as Boolean {
+        if (clock.hour != _sunHour) {
+            _sunHour = clock.hour;
+            if (Toybox has :Weather && Weather has :getSunrise) {
+                var cc = Weather.getCurrentConditions();
+                if (cc != null && cc.observationLocationPosition != null) {
+                    var r = Weather.getSunrise(cc.observationLocationPosition, Time.now());
+                    var s = Weather.getSunset(cc.observationLocationPosition, Time.now());
+                    if (r != null && s != null) {
+                        _sunrise = secOfDay(r);
+                        _sunset = secOfDay(s);
+                    }
+                }
+            }
+        }
+        var t = clock.hour * 3600 + clock.min * 60;
+        return t >= _sunrise && t < _sunset;
+    }
+
+    private function secOfDay(m as Time.Moment) as Number {
+        var g = Gregorian.info(m, Time.FORMAT_SHORT);
+        return g.hour * 3600 + g.min * 60;
+    }
+
     private function drawStars(dc as Graphics.Dc, color as Number) as Void {
         for (var i = 0; i < _starX.size(); i++) {
             var b = _starB[i];
@@ -190,9 +397,13 @@ class MissionView extends WatchUi.WatchFace {
     // ------------------------------------------------------------------ colour
 
     private function palette(clock as System.ClockTime) as Array {
-        var theme = prop("Colour", THEME_AUTO);
-        if (theme < 0 || theme >= PALETTES.size()) {
+        var theme = opt(0);
+        if (theme < 0 || theme > THEME_DISCO) {
             theme = THEME_AUTO;
+        }
+        if (theme == THEME_DISCO) {                         // disco: next colour every minute
+            var seq = [1, 5, 0, 3, 4, 6, 7];
+            return PALETTES[seq[(clock.hour * 60 + clock.min) % seq.size()]];
         }
         if (theme == THEME_AUTO) {
             return PALETTES[isNight(clock) ? 0 : 1];
@@ -201,18 +412,13 @@ class MissionView extends WatchUi.WatchFace {
     }
 
     private function barFraction(clock as System.ClockTime) as Float {
-        var mode = prop("Bar", 0);
+        var mode = opt(1);
         if (mode == 1) {
             return System.getSystemStats().battery / 100.0;
         }
         if (mode == 2) {
-            if (Toybox has :SensorHistory && SensorHistory has :getBodyBatteryHistory) {
-                var s = SensorHistory.getBodyBatteryHistory({:period => 1}).next();
-                if (s != null && s.data != null) {
-                    return s.data / 100.0;
-                }
-            }
-            return 0.0;
+            var v = latest(:getBodyBatteryHistory);
+            return v == null ? 0.0 : v / 100.0;
         }
         if (mode == 3) {
             return (clock.hour * 60 + clock.min) / 1440.0;

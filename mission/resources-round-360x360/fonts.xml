@@ -3,5 +3,7 @@
         <font id="Big" filename="fonts/big.fnt" antialias="true"/>
         <font id="BigGlow" filename="fonts/bigglow.fnt" antialias="true"/>
         <font id="Small" filename="fonts/small.fnt" antialias="true"/>
+        <font id="Mid" filename="fonts/mid.fnt" antialias="true"/>
+        <font id="Tiny" filename="fonts/tiny.fnt" antialias="true"/>
     </fonts>
 </resources>

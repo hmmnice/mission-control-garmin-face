@@ -130,11 +130,36 @@ def export_small(k=1.0):
     write_bmfont("small", [(ch, lcd_mask(ch), 0, 0, adv) for ch in "0123456789"], DH, DH)
 
 
+def export_mid(k=1.0):
+    """Medium LCD digits for 3-4 digit Life Support values: 30 x 52, stroke 6, plus '-'."""
+    global DW, DH, T, PITCH
+    DW, DH, T, PITCH = round(30 * k), round(52 * k), max(3, round(6 * k)), 3 if k > 0.7 else 2
+    SEGS.setdefault("-", "g")
+    adv = DW + round(6 * k)
+    write_bmfont("mid", [(ch, lcd_mask(ch), 0, 0, adv) for ch in "0123456789-"], DH, DH)
+
+
+def export_tiny(k=1.0):
+    """Slot numbers (top / bottom slots) in Tektur SemiBold, antialiased, cropped to the digit height."""
+    f = ImageFont.truetype(os.path.join(os.path.dirname(os.path.abspath(__file__)), "fonts", "Tektur[wdth,wght].ttf"), round(29 * k))
+    f.set_variation_by_axes([100, 600])
+    boxes = {ch: f.getbbox(ch, anchor="ls") for ch in "0123456789-"}
+    top = min(boxes[c][1] for c in "0123456789"); bottom = max(boxes[c][3] for c in "0123456789")
+    cells = []
+    for ch, (l, t, r, b) in boxes.items():
+        m = Image.new("L", (r - l, b - t), 0)
+        ImageDraw.Draw(m).text((-l, -t), ch, font=f, fill=255, anchor="ls")
+        cells.append((ch, m, l, t - top, round(f.getlength(ch))))
+    write_bmfont("tiny", cells, bottom - top, bottom - top)
+
+
 FONTS_XML = """<resources>
     <fonts>
         <font id="Big" filename="fonts/big.fnt" antialias="true"/>
         <font id="BigGlow" filename="fonts/bigglow.fnt" antialias="true"/>
         <font id="Small" filename="fonts/small.fnt" antialias="true"/>
+        <font id="Mid" filename="fonts/mid.fnt" antialias="true"/>
+        <font id="Tiny" filename="fonts/tiny.fnt" antialias="true"/>
     </fonts>
 </resources>
 """
@@ -148,6 +173,8 @@ if __name__ == "__main__":
         shutil.rmtree(OUT, ignore_errors=True)
         export_big(w / 416)
         export_small(w / 416)
+        export_mid(w / 416)
+        export_tiny(w / 416)
         if w == 416:                                           # pixel label font: same 13 px on every screen
             export_pixel("px13", 1, "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789 -/%:.")
         if w != 416:

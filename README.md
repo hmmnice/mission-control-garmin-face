@@ -5,11 +5,22 @@ A retro-LCD, sci-fi mission-console watch face for Garmin watches (Connect IQ).
 ![Mission Control](mission/store/hero-1440x720.png)
 
 - Giant stacked dot-matrix LCD time with faint unlit "88" segments
-- Seconds ring, HUD bar (steps / battery / Body Battery / time of day), crescent moon, mission stripes
-- 8 colour profiles, including **Auto**: blue by day, red from your bedtime to your wake time
-- **Life Support** tab on touchscreen watches: touch and hold the face for heart rate (heartbeat trace), Body Battery and stress (last 4 hours)
+- Seconds ring (or hour ticks only, or off) and a HUD bar (steps / battery / Body Battery / time of day)
+- Top slot: sun by day, moon at night, sunrise and sunset icons, or battery stripes
+- Battery stripes under the minutes: each stripe is 20% and fades as the battery drains; or show the date, heart rate or steps
+- Side gauges: battery, steps, Body Battery, stress, heart rate, weekly active minutes, floors or seconds
+- 9 colour profiles, including **Auto** (blue by day, red from bedtime to wake time) and **Disco** (a new colour every minute)
+- **Life Support** tab on touchscreen watches: touch and hold the face for three rows of vitals over the last 4 hours. Each row can show heart rate, Body Battery, stress, blood oxygen, elevation, pressure, temperature or 7 days of steps, drawn as columns, a waveform or a line
 - AMOLED always-on mode: dimmed time only, with a burn-in shift every minute
 - 117 watches: round AMOLED (360–466 px) and round MIP (218–280 px)
+
+## Version 3.0
+
+| | | | |
+|---|---|---|---|
+| ![](mission/store/v2/07-v2-sun-battery-blue.png) | ![](mission/store/v2/09-v2-moon-red.png) | ![](mission/store/v2/10-v2-sunset-gauges-cyan.png) | ![](mission/store/v2/11-v2-lifesupport-blue.png) |
+
+![](mission/store/v2/12-v2-lifesupport-violet.png)
 
 ## Layout
 
@@ -46,7 +57,7 @@ pip install pillow numpy
 python3 design/export_mission.py
 ```
 
-The label font is generated from [Cozette](https://github.com/slavfox/Cozette) (MIT), expected at `~/.local/share/fonts/CozetteVector.ttf`. `render_store_art.py` uses Chakra Petch and Share Tech Mono (both OFL, Google Fonts) from `design/fonts/`.
+The label font is generated from [Cozette](https://github.com/slavfox/Cozette) (MIT), expected at `~/.local/share/fonts/CozetteVector.ttf`. The slot numbers use Tektur (OFL, Google Fonts) from `design/fonts/`. `render_store_art.py` uses Chakra Petch and Share Tech Mono (both OFL, Google Fonts) from `design/fonts/`.
 
 ## Licence
 

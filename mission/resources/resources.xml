@@ -10,11 +10,97 @@
         <string id="ThemeViolet">Violet</string>
         <string id="ThemeCyan">Cyan</string>
         <string id="ThemeMono">Mono</string>
+        <string id="ThemeDisco">Disco (new colour every minute)</string>
         <string id="BarTitle">HUD bar</string>
         <string id="BarSteps">Steps to goal</string>
         <string id="BarBattery">Watch battery</string>
         <string id="BarBody">Body Battery</string>
         <string id="BarDay">Time of day</string>
+        <string id="TopTitle">Top slot</string>
+        <string id="Top0">Sun / moon (auto)</string>
+        <string id="Top1">Moon</string>
+        <string id="Top2">Sun</string>
+        <string id="Top3">Battery stripes</string>
+        <string id="Top4">Off</string>
+        <string id="BottomTitle">Bottom slot</string>
+        <string id="Bottom0">Battery stripes</string>
+        <string id="Bottom1">Mission stripes</string>
+        <string id="Bottom2">Date</string>
+        <string id="Bottom3">Heart rate</string>
+        <string id="Bottom4">Steps</string>
+        <string id="Bottom5">Off</string>
+        <string id="GaugeLTitle">Left gauge</string>
+        <string id="GaugeL0">Off</string>
+        <string id="GaugeL1">Watch battery</string>
+        <string id="GaugeL2">Steps</string>
+        <string id="GaugeL3">Body Battery</string>
+        <string id="GaugeL4">Stress</string>
+        <string id="GaugeL5">Heart rate</string>
+        <string id="GaugeL6">Active minutes (week)</string>
+        <string id="GaugeL7">Floors</string>
+        <string id="GaugeL8">Seconds</string>
+        <string id="GaugeRTitle">Right gauge</string>
+        <string id="GaugeR0">Off</string>
+        <string id="GaugeR1">Watch battery</string>
+        <string id="GaugeR2">Steps</string>
+        <string id="GaugeR3">Body Battery</string>
+        <string id="GaugeR4">Stress</string>
+        <string id="GaugeR5">Heart rate</string>
+        <string id="GaugeR6">Active minutes (week)</string>
+        <string id="GaugeR7">Floors</string>
+        <string id="GaugeR8">Seconds</string>
+        <string id="Ls1Title">Life Support row 1</string>
+        <string id="Ls10">Heart rate (live)</string>
+        <string id="Ls11">Body Battery</string>
+        <string id="Ls12">Stress</string>
+        <string id="Ls13">Heart rate (4 h)</string>
+        <string id="Ls14">Blood oxygen</string>
+        <string id="Ls15">Elevation</string>
+        <string id="Ls16">Pressure</string>
+        <string id="Ls17">Temperature</string>
+        <string id="Ls18">Steps (7 days)</string>
+        <string id="Ls19">Off</string>
+        <string id="Ls1StyleTitle">Row 1 graph</string>
+        <string id="Ls1Style0">Auto</string>
+        <string id="Ls1Style1">Columns</string>
+        <string id="Ls1Style2">Wave</string>
+        <string id="Ls1Style3">Line</string>
+        <string id="Ls2Title">Life Support row 2</string>
+        <string id="Ls20">Heart rate (live)</string>
+        <string id="Ls21">Body Battery</string>
+        <string id="Ls22">Stress</string>
+        <string id="Ls23">Heart rate (4 h)</string>
+        <string id="Ls24">Blood oxygen</string>
+        <string id="Ls25">Elevation</string>
+        <string id="Ls26">Pressure</string>
+        <string id="Ls27">Temperature</string>
+        <string id="Ls28">Steps (7 days)</string>
+        <string id="Ls29">Off</string>
+        <string id="Ls2StyleTitle">Row 2 graph</string>
+        <string id="Ls2Style0">Auto</string>
+        <string id="Ls2Style1">Columns</string>
+        <string id="Ls2Style2">Wave</string>
+        <string id="Ls2Style3">Line</string>
+        <string id="Ls3Title">Life Support row 3</string>
+        <string id="Ls30">Heart rate (live)</string>
+        <string id="Ls31">Body Battery</string>
+        <string id="Ls32">Stress</string>
+        <string id="Ls33">Heart rate (4 h)</string>
+        <string id="Ls34">Blood oxygen</string>
+        <string id="Ls35">Elevation</string>
+        <string id="Ls36">Pressure</string>
+        <string id="Ls37">Temperature</string>
+        <string id="Ls38">Steps (7 days)</string>
+        <string id="Ls39">Off</string>
+        <string id="Ls3StyleTitle">Row 3 graph</string>
+        <string id="Ls3Style0">Auto</string>
+        <string id="Ls3Style1">Columns</string>
+        <string id="Ls3Style2">Wave</string>
+        <string id="Ls3Style3">Line</string>
+        <string id="RingTitle">Seconds ring</string>
+        <string id="Ring0">Seconds</string>
+        <string id="Ring1">Hour ticks only</string>
+        <string id="Ring2">Off</string>
     </strings>
     <drawables>
         <bitmap id="LauncherIcon" filename="images/launcher_icon.png"/>
@@ -23,11 +109,24 @@
         <font id="Big" filename="fonts/big.fnt" antialias="true"/>
         <font id="BigGlow" filename="fonts/bigglow.fnt" antialias="true"/>
         <font id="Small" filename="fonts/small.fnt" antialias="true"/>
+        <font id="Mid" filename="fonts/mid.fnt" antialias="true"/>
+        <font id="Tiny" filename="fonts/tiny.fnt" antialias="true"/>
         <font id="Px" filename="fonts/px13.fnt" antialias="false"/>
     </fonts>
     <properties>
         <property id="Colour" type="number">2</property>
         <property id="Bar" type="number">0</property>
+        <property id="Top" type="number">0</property>
+        <property id="Bottom" type="number">0</property>
+        <property id="GaugeL" type="number">0</property>
+        <property id="GaugeR" type="number">0</property>
+        <property id="Ls1" type="number">0</property>
+        <property id="Ls1Style" type="number">0</property>
+        <property id="Ls2" type="number">1</property>
+        <property id="Ls2Style" type="number">0</property>
+        <property id="Ls3" type="number">2</property>
+        <property id="Ls3Style" type="number">0</property>
+        <property id="Ring" type="number">0</property>
     </properties>
     <settings>
         <setting propertyKey="@Properties.Colour" title="@Strings.ThemeTitle">
@@ -40,6 +139,7 @@
                 <listEntry value="5">@Strings.ThemeViolet</listEntry>
                 <listEntry value="6">@Strings.ThemeCyan</listEntry>
                 <listEntry value="7">@Strings.ThemeMono</listEntry>
+                <listEntry value="8">@Strings.ThemeDisco</listEntry>
             </settingConfig>
         </setting>
         <setting propertyKey="@Properties.Bar" title="@Strings.BarTitle">
@@ -48,6 +148,124 @@
                 <listEntry value="1">@Strings.BarBattery</listEntry>
                 <listEntry value="2">@Strings.BarBody</listEntry>
                 <listEntry value="3">@Strings.BarDay</listEntry>
+            </settingConfig>
+        </setting>
+        <setting propertyKey="@Properties.Top" title="@Strings.TopTitle">
+            <settingConfig type="list">
+                <listEntry value="0">@Strings.Top0</listEntry>
+                <listEntry value="1">@Strings.Top1</listEntry>
+                <listEntry value="2">@Strings.Top2</listEntry>
+                <listEntry value="3">@Strings.Top3</listEntry>
+                <listEntry value="4">@Strings.Top4</listEntry>
+            </settingConfig>
+        </setting>
+        <setting propertyKey="@Properties.Bottom" title="@Strings.BottomTitle">
+            <settingConfig type="list">
+                <listEntry value="0">@Strings.Bottom0</listEntry>
+                <listEntry value="1">@Strings.Bottom1</listEntry>
+                <listEntry value="2">@Strings.Bottom2</listEntry>
+                <listEntry value="3">@Strings.Bottom3</listEntry>
+                <listEntry value="4">@Strings.Bottom4</listEntry>
+                <listEntry value="5">@Strings.Bottom5</listEntry>
+            </settingConfig>
+        </setting>
+        <setting propertyKey="@Properties.GaugeL" title="@Strings.GaugeLTitle">
+            <settingConfig type="list">
+                <listEntry value="0">@Strings.GaugeL0</listEntry>
+                <listEntry value="1">@Strings.GaugeL1</listEntry>
+                <listEntry value="2">@Strings.GaugeL2</listEntry>
+                <listEntry value="3">@Strings.GaugeL3</listEntry>
+                <listEntry value="4">@Strings.GaugeL4</listEntry>
+                <listEntry value="5">@Strings.GaugeL5</listEntry>
+                <listEntry value="6">@Strings.GaugeL6</listEntry>
+                <listEntry value="7">@Strings.GaugeL7</listEntry>
+                <listEntry value="8">@Strings.GaugeL8</listEntry>
+            </settingConfig>
+        </setting>
+        <setting propertyKey="@Properties.GaugeR" title="@Strings.GaugeRTitle">
+            <settingConfig type="list">
+                <listEntry value="0">@Strings.GaugeR0</listEntry>
+                <listEntry value="1">@Strings.GaugeR1</listEntry>
+                <listEntry value="2">@Strings.GaugeR2</listEntry>
+                <listEntry value="3">@Strings.GaugeR3</listEntry>
+                <listEntry value="4">@Strings.GaugeR4</listEntry>
+                <listEntry value="5">@Strings.GaugeR5</listEntry>
+                <listEntry value="6">@Strings.GaugeR6</listEntry>
+                <listEntry value="7">@Strings.GaugeR7</listEntry>
+                <listEntry value="8">@Strings.GaugeR8</listEntry>
+            </settingConfig>
+        </setting>
+        <setting propertyKey="@Properties.Ls1" title="@Strings.Ls1Title">
+            <settingConfig type="list">
+                <listEntry value="0">@Strings.Ls10</listEntry>
+                <listEntry value="1">@Strings.Ls11</listEntry>
+                <listEntry value="2">@Strings.Ls12</listEntry>
+                <listEntry value="3">@Strings.Ls13</listEntry>
+                <listEntry value="4">@Strings.Ls14</listEntry>
+                <listEntry value="5">@Strings.Ls15</listEntry>
+                <listEntry value="6">@Strings.Ls16</listEntry>
+                <listEntry value="7">@Strings.Ls17</listEntry>
+                <listEntry value="8">@Strings.Ls18</listEntry>
+                <listEntry value="9">@Strings.Ls19</listEntry>
+            </settingConfig>
+        </setting>
+        <setting propertyKey="@Properties.Ls1Style" title="@Strings.Ls1StyleTitle">
+            <settingConfig type="list">
+                <listEntry value="0">@Strings.Ls1Style0</listEntry>
+                <listEntry value="1">@Strings.Ls1Style1</listEntry>
+                <listEntry value="2">@Strings.Ls1Style2</listEntry>
+                <listEntry value="3">@Strings.Ls1Style3</listEntry>
+            </settingConfig>
+        </setting>
+        <setting propertyKey="@Properties.Ls2" title="@Strings.Ls2Title">
+            <settingConfig type="list">
+                <listEntry value="0">@Strings.Ls20</listEntry>
+                <listEntry value="1">@Strings.Ls21</listEntry>
+                <listEntry value="2">@Strings.Ls22</listEntry>
+                <listEntry value="3">@Strings.Ls23</listEntry>
+                <listEntry value="4">@Strings.Ls24</listEntry>
+                <listEntry value="5">@Strings.Ls25</listEntry>
+                <listEntry value="6">@Strings.Ls26</listEntry>
+                <listEntry value="7">@Strings.Ls27</listEntry>
+                <listEntry value="8">@Strings.Ls28</listEntry>
+                <listEntry value="9">@Strings.Ls29</listEntry>
+            </settingConfig>
+        </setting>
+        <setting propertyKey="@Properties.Ls2Style" title="@Strings.Ls2StyleTitle">
+            <settingConfig type="list">
+                <listEntry value="0">@Strings.Ls2Style0</listEntry>
+                <listEntry value="1">@Strings.Ls2Style1</listEntry>
+                <listEntry value="2">@Strings.Ls2Style2</listEntry>
+                <listEntry value="3">@Strings.Ls2Style3</listEntry>
+            </settingConfig>
+        </setting>
+        <setting propertyKey="@Properties.Ls3" title="@Strings.Ls3Title">
+            <settingConfig type="list">
+                <listEntry value="0">@Strings.Ls30</listEntry>
+                <listEntry value="1">@Strings.Ls31</listEntry>
+                <listEntry value="2">@Strings.Ls32</listEntry>
+                <listEntry value="3">@Strings.Ls33</listEntry>
+                <listEntry value="4">@Strings.Ls34</listEntry>
+                <listEntry value="5">@Strings.Ls35</listEntry>
+                <listEntry value="6">@Strings.Ls36</listEntry>
+                <listEntry value="7">@Strings.Ls37</listEntry>
+                <listEntry value="8">@Strings.Ls38</listEntry>
+                <listEntry value="9">@Strings.Ls39</listEntry>
+            </settingConfig>
+        </setting>
+        <setting propertyKey="@Properties.Ls3Style" title="@Strings.Ls3StyleTitle">
+            <settingConfig type="list">
+                <listEntry value="0">@Strings.Ls3Style0</listEntry>
+                <listEntry value="1">@Strings.Ls3Style1</listEntry>
+                <listEntry value="2">@Strings.Ls3Style2</listEntry>
+                <listEntry value="3">@Strings.Ls3Style3</listEntry>
+            </settingConfig>
+        </setting>
+        <setting propertyKey="@Properties.Ring" title="@Strings.RingTitle">
+            <settingConfig type="list">
+                <listEntry value="0">@Strings.Ring0</listEntry>
+                <listEntry value="1">@Strings.Ring1</listEntry>
+                <listEntry value="2">@Strings.Ring2</listEntry>
             </settingConfig>
         </setting>
     </settings>

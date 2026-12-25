@@ -1,7 +1,7 @@
 # Mission Control: Connect IQ store listing
 
 Upload file: `mission/bin/MissionControl.iq`
-Screenshots: `mission/store/01-blue.png` … `06-lifesupport-red.png` (416 × 416, from the Forerunner 265 simulator)
+Screenshots: `mission/store/v2/07…12` (new) and `mission/store/01-blue.png` … `06-lifesupport-red.png` (416 × 416, from the Forerunner 265 simulator)
 
 ---
 
@@ -25,13 +25,17 @@ THE FACE
 1. Huge stacked hours and minutes you can read at a glance
 2. Seconds ring that fills around the edge
 3. HUD bar between hours and minutes (choose what it tracks)
-4. Crescent moon, mission stripes and a faint LCD starfield
+4. Sun by day, moon at night, and sunrise and sunset icons in between, above the hours. Or show battery stripes there instead
+5. Battery stripes under the minutes: each stripe is 20% of your watch battery and fades out as it drains, with empty ones glowing faintly like the unlit LCD digits
+6. Optional side gauges on the left and right edges, each showing the metric you pick
+7. Under the minutes, show the date, heart rate or steps instead of the stripes if you prefer
+8. Seconds ring, hour ticks only, or no ring at all
 
 LIFE SUPPORT (touchscreen watches)
-Touch and hold the face to flip to Life Support: heart rate with a live heartbeat trace, plus Body Battery and stress over the last 4 hours. Hold again, or lower your wrist, to return to the time.
+Touch and hold the face to flip to Life Support: three rows of vitals, each with a big readout and a 4 hour graph. Choose what each row shows (heart rate with a live heartbeat trace, Body Battery, stress, blood oxygen, elevation, pressure, temperature or 7 days of steps) and how it is drawn (columns, waveform or line). Hold again, or lower your wrist, to return to the time.
 
 COLOURS
-Red, Blue/White, Amber, Green, Violet, Cyan, Mono, or Auto: blue by day, switching to red at your bedtime and back at your wake time.
+Red, Blue/White, Amber, Green, Violet, Cyan, Mono, Auto (blue by day, switching to red at your bedtime and back at your wake time), or Disco (a new colour every minute).
 
 HUD BAR OPTIONS
 Steps toward your goal, watch battery, Body Battery, or time of day.
@@ -39,8 +43,11 @@ Steps toward your goal, watch battery, Body Battery, or time of day.
 ALWAYS-ON
 On AMOLED watches the always-on screen shows only the dimmed time, with a small shift every minute to protect the display.
 
+SIDE GAUGE OPTIONS
+Watch battery, steps, Body Battery, stress, heart rate, weekly active minutes, floors or seconds.
+
 SETTINGS
-Change the colour and HUD bar in the Connect IQ app on your phone, or on the watch: hold UP, choose Watch Face, select Mission Control, then Customize.
+Change the colour, HUD bar, top and bottom slots, side gauges, seconds ring and Life Support rows in the Connect IQ app on your phone, or on the watch: hold UP, choose Watch Face, select Mission Control, then Customize.
 
 Tip: to keep Mission Control on overnight, open Sleep Mode in the watch settings and set its Watch Face to your current face.
 
@@ -49,6 +56,16 @@ Tip: to keep Mission Control on overnight, open Sleep Mode in the watch settings
 - **Sensor history:** reads Body Battery and stress history for the HUD bar and the Life Support tab.
 
 No data leaves the watch.
+
+## What's new (version 3.0)
+1. Battery stripes: the stripes under the minutes now show your watch battery and fade out as it drains
+2. Sun by day, moon at night, with sunrise and sunset icons around them, or battery stripes above the hours
+3. Under the minutes: battery stripes, the date, heart rate or steps
+4. Side gauges: battery, steps, Body Battery, stress, heart rate, active minutes, floors or seconds
+5. Seconds ring can be switched to hour ticks only or turned off
+6. Disco colour mode: a new colour every minute
+7. Life Support: pick any metric for each row, and choose columns, waveform or line graphs
+8. Heart rate above 99 and other long values now fit without overlapping the graph
 
 ## What's new (first release)
 First release: big LCD time, seconds ring, HUD bar, 8 colour profiles with automatic bedtime red, and the Life Support tab on touchscreen watches.
