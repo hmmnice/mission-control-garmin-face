@@ -2,6 +2,8 @@
 
 A retro-LCD, sci-fi mission-console watch face for Garmin watches (Connect IQ).
 
+**[Get it on the Connect IQ Store](https://apps.garmin.com/apps/a659e8f6-6144-4d80-b925-2d50656788cd)**
+
 ![Mission Control](mission/store/hero-1440x720.png)
 
 - Giant stacked dot-matrix LCD time with faint unlit "88" segments
